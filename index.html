@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+<title>AmPn Desenvolvedor Digital | Sites Premium que Geram Clientes</title>
+<meta name="description" content="Crio sites modernos, rápidos e responsivos para profissionais e empresas que querem presença digital forte, credibilidade e mais contatos." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #03030f;
+  color: #f0f0ff;
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Dynamic background with floating orbs */
+.orb-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: radial-gradient(circle at 20% 30%, #0a0a2a, #02020a);
+}
+
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  z-index: -1;
+  pointer-events: none;
+  animation: floatOrb 20s infinite alternate ease-in-out;
+}
+
+.orb-1 { width: 50vw; height: 50vw; background: #9D00FF; top: -20vh; left: -20vw; }
+.orb-2 { width: 60vw; height: 60vw; background: #00F3FF; bottom: -30vh; right: -30vw; animation-delay: -5s; }
+.orb-3 { width: 40vw; height: 40vw; background: #FF00AA; top: 40vh; left: 40vw; animation-duration: 25s; opacity: 0.15; }
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(5%, 5%) scale(1.2); }
+}
+
+/* glassmorphism + floating cards */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* modern floating card style */
+.float-card {
+  background: rgba(15, 15, 35, 0.55);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+}
+
+.float-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 243, 255, 0.7);
+  box-shadow: 0 30px 45px -12px rgba(0, 243, 255, 0.2), 0 0 0 1px rgba(0, 243, 255, 0.3);
+  background: rgba(20, 20, 48, 0.7);
+}
+
+/* logo container */
+.logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.logo-circle {
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(145deg, #0f0f2a, #050510);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #00F3FF;
+  box-shadow: 0 0 35px rgba(0, 243, 255, 0.3);
+  transition: 0.3s;
+}
+
+.logo-circle img {
+  width: 92%;
+  height: 92%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.logo-circle:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 55px rgba(0, 243, 255, 0.6);
+}
+
+.logo-text {
+  text-align: center;
+}
+
+.logo-text h1 {
+  font-family: 'Space Grotesk', monospace;
+  font-size: clamp(28px, 8vw, 52px);
+  font-weight: 700;
+  background: linear-gradient(135deg, #FFFFFF, #00F3FF, #9D00FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.logo-text .badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(12px, 4vw, 18px);
+  font-weight: 500;
+  letter-spacing: 3px;
+  background: rgba(0, 243, 255, 0.15);
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 40px;
+  backdrop-filter: blur(4px);
+  margin-top: 12px;
+  border: 1px solid rgba(0, 243, 255, 0.4);
+}
+
+/* badge estilo */
+.highlight-badge {
+  background: rgba(0, 243, 255, 0.12);
+  padding: 8px 24px;
+  border-radius: 60px;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  border: 1px solid rgba(0, 243, 255, 0.5);
+  margin-bottom: 28px;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #00FFEA, #9D00FF, #FF00AA);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* benefícios grid */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 28px;
+  margin-top: 50px;
+}
+
+.benefit-item {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.benefit-icon {
+  font-size: 48px;
+  background: linear-gradient(145deg, #00F3FF, #9D00FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+.benefit-item h3 {
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+/* steps modern */
+.steps-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin: 50px 0;
+}
+
+.step-modern {
+  flex: 1;
+  min-width: 240px;
+  padding: 35px 28px;
+  text-align: center;
+}
+
+.step-number-circle {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(125deg, #00F3FF, #9D00FF);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 800;
+  font-family: 'Space Grotesk', monospace;
+  color: #03030f;
+  margin: 0 auto 25px;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.3);
+}
+
+.step-modern h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.step-check {
+  margin-top: 20px;
+  color: #00FF9D;
+  font-size: 14px;
+}
+
+/* included list 3d */
+.included-card {
+  padding: 48px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.included-list-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+  list-style: none;
+  margin: 40px 0 30px;
+}
+
+.included-list-modern li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(0, 243, 255, 0.05);
+  padding: 12px 18px;
+  border-radius: 60px;
+  backdrop-filter: blur(4px);
+  transition: 0.2s;
+  border: 1px solid rgba(0, 243, 255, 0.1);
+}
+
+.included-list-modern li i {
+  color: #00FFEA;
+  font-size: 20px;
+}
+
+.included-list-modern li:hover {
+  background: rgba(0, 243, 255, 0.15);
+  border-color: #00F3FF;
+  transform: translateX(5px);
+}
+
+/* vitrine cards */
+.showcase-modern {
+  background: rgba(8, 8, 24, 0.4);
+  border-radius: 48px;
+  padding: 40px 24px;
+}
+
+.sites-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  margin-top: 30px;
+}
+
+.site-card {
+  background: rgba(15, 15, 35, 0.65);
+  backdrop-filter: blur(14px);
+  border-radius: 36px;
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+  box-shadow: 0 25px 35px -15px rgba(0, 0, 0, 0.5);
+}
+
+.site-card:hover {
+  transform: translateY(-12px) scale(1.01);
+  border-color: #00F3FF;
+  box-shadow: 0 35px 50px -15px rgba(0, 243, 255, 0.3), 0 0 0 2px rgba(0, 243, 255, 0.2);
+}
+
+.site-preview {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  position: relative;
+  background: #03030f;
+}
+
+.site-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s ease;
+}
+
+.site-card:hover .site-preview img {
+  transform: scale(1.03);
+}
+
+.site-info {
+  padding: 24px 22px 28px;
+  text-align: center;
+}
+
+.site-info h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff, #00F3FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+}
+
+.site-info p {
+  color: #b4b4e0;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.btn-outline-cyber {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 243, 255, 0.08);
+  border: 1.5px solid #00F3FF;
+  padding: 10px 28px;
+  border-radius: 50px;
+  color: #00F3FF;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.25s;
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline-cyber:hover {
+  background: #00F3FF;
+  color: #03030f;
+  box-shadow: 0 0 18px rgba(0, 243, 255, 0.6);
+  gap: 16px;
+}
+
+/* FAQ - performance otimizada */
+.faq-accordion {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq-modern-item {
+  background: rgba(15, 15, 35, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 28px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  overflow: hidden;
+}
+
+.faq-question-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 28px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.faq-question-modern:hover {
+  background: rgba(0, 243, 255, 0.05);
+}
+
+.faq-question-modern i {
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  color: #00F3FF;
+}
+
+.faq-modern-item.active .faq-question-modern i {
+  transform: rotate(180deg);
+}
+
+.faq-answer-modern {
+  max-height: 0;
+  padding: 0 28px;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+  color: #c0c0e0;
+  border-top: 0px solid transparent;
+}
+
+.faq-modern-item.active .faq-answer-modern {
+  max-height: 200px;
+  padding: 0 28px 24px 28px;
+  border-top: 1px solid rgba(0, 243, 255, 0.15);
+}
+
+/* form */
+.glass-form {
+  background: rgba(10, 10, 28, 0.7);
+  backdrop-filter: blur(16px);
+  border-radius: 44px;
+  padding: 40px 32px;
+  border: 1px solid rgba(0, 243, 255, 0.25);
+}
+
+.input-modern {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  border-radius: 28px;
+  padding: 16px 24px;
+  width: 100%;
+  color: white;
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+.input-modern:focus {
+  outline: none;
+  border-color: #00F3FF;
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
+}
+
+.btn-cyber {
+  background: linear-gradient(95deg, #00F3FF, #9D00FF);
+  border: none;
+  padding: 14px 32px;
+  border-radius: 44px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #03030f;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-cyber:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 28px rgba(0, 243, 255, 0.5);
+  gap: 18px;
+}
+
+/* footer */
+.footer-lux {
+  text-align: center;
+  border-top: 1px solid rgba(0, 243, 255, 0.2);
+  padding: 50px 0 30px;
+  margin-top: 40px;
+}
+
+.footer-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin: 30px 0;
+}
+
+.footer-contact-card {
+  background: rgba(0, 243, 255, 0.08);
+  border-radius: 80px;
+  padding: 10px 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ddd;
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  transition: 0.2s;
+}
+
+.footer-contact-card:hover {
+  background: rgba(0, 243, 255, 0.2);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* WhatsApp flutuante */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1000;
+}
+
+.whatsapp-button-new {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(145deg, #25D366, #00E676);
+  border-radius: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transition: 0.2s;
+}
+
+.whatsapp-chat-card {
+  position: absolute;
+  bottom: 75px;
+  right: 0;
+  width: 280px;
+  background: #0c0c1f;
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  border: 1px solid rgba(0, 243, 255, 0.5);
+  display: none;
+  overflow: hidden;
+}
+
+.whatsapp-chat-card.active {
+  display: block;
+  animation: fadeUp 0.2s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-padding {
+  padding: 80px 0;
+}
+
+@media (max-width: 680px) {
+  .section-padding {
+    padding: 60px 0;
+  }
+  .container {
+    padding: 0 20px;
+  }
+  .included-card {
+    padding: 32px 20px;
+  }
+  .glass-form {
+    padding: 32px 22px;
+  }
+  .logo-circle {
+    width: 120px;
+    height: 120px;
+  }
+  .sites-gallery {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .faq-question-modern {
+    padding: 18px 20px;
+    font-size: 1rem;
+  }
+  .faq-modern-item.active .faq-answer-modern {
+    padding: 0 20px 20px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="orb-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- WhatsApp flutuante -->
+<div class="whatsapp-float">
+  <div class="whatsapp-chat-card" id="whatsappChat">
+    <div style="padding:18px; background:linear-gradient(145deg,#00F3FF20,#9D00FF20); display:flex; align-items:center; gap:14px;">
+      <img src="https://i.postimg.cc/65LyyfGT/ampn-logo.png" style="width:48px;height:48px;border-radius:50%;object-fit:cover;" onerror="this.src='https://placehold.co/48/0A0A2A/00F3FF?text=AMPN'">
+      <div><strong>Aurélio Paulo</strong><br><span style="font-size:12px;">💬 Como posso ajudar?</span></div>
+    </div>
+    <div style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+      <div class="footer-contact-card" style="justify-content:flex-start; cursor:pointer;" onclick="openWhatsAppMsg('agendar')"><i class="fas fa-calendar-check"></i> Agendar Serviço</div>
+      <div class="footer-contact-card" style="justify-content:flex-start; cursor:pointer;" onclick="openWhatsAppMsg('duvidas')"><i class="fas fa-question-circle"></i> Dúvidas</div>
+      <div class="footer-contact-card" style="justify-content:flex-start; cursor:pointer;" onclick="openWhatsAppMsg('orcamento')"><i class="fas fa-file-invoice-dollar"></i> Solicitar Orçamento</div>
+    </div>
+  </div>
+  <div class="whatsapp-button-new" onclick="toggleChat()">
+    <i class="fab fa-whatsapp"></i>
+  </div>
+</div>
+
+<main>
+<section style="padding: 40px 0 20px 0;">
+  <div class="container">
+    <div class="logo-wrapper">
+      <div class="logo-circle">
+        <img src="https://i.postimg.cc/65LyyfGT/ampn-logo.png" alt="AmPn" onerror="this.src='https://placehold.co/200/0A0A2A/00F3FF?text=AMPN'">
+      </div>
+      <div class="logo-text">
+        <h1>AmPn DESENVOLVEDOR</h1>
+        <div class="badge">SITES PREMIUM QUE GERAM CLIENTES</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="text-center" style="text-align:center; max-width:900px; margin:0 auto;">
+      <div class="highlight-badge"><i class="fas fa-bolt"></i> TRANSFORME SUA PRESENÇA DIGITAL</div>
+      <h2 class="gradient-text" style="font-size:clamp(28px,6vw,48px); font-weight:800; margin-bottom:20px;">Seu Negócio Merece um Site que Não Apenas Existe, Mas Vende!</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="float-card benefit-item"><div class="benefit-icon"><i class="fas fa-rocket"></i></div><h3>Design que Converte</h3><p>Cada pixel pensado para guiar seu cliente até o contato.</p></div>
+      <div class="float-card benefit-item"><div class="benefit-icon"><i class="fas fa-mobile-alt"></i></div><h3>Mobile First</h3><p>70% das visitas vêm do celular. Site perfeito em qualquer dispositivo.</p></div>
+      <div class="float-card benefit-item"><div class="benefit-icon"><i class="fas fa-chart-line"></i></div><h3>Foco em Resultados</h3><p>Criamos máquinas de gerar negócios. Estratégia pensada no seu ROI.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding" style="background: radial-gradient(circle at 10% 30%, rgba(0,243,255,0.05), transparent);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom: 40px;">
+      <h2 style="font-size:clamp(32px,6vw,46px); font-weight:700;">Em <span class="gradient-text">3 passos</span>, seu site pronto!</h2>
+      <p style="color:#b0b0e0;">Processo simples, rápido e eficiente</p>
+    </div>
+    <div class="steps-container">
+      <div class="float-card step-modern"><div class="step-number-circle">1</div><h3>Conversa estratégica</h3><p>Você entra em contato, e eu conheço seu serviço e seus objetivos.</p><div class="step-check"><i class="fas fa-check-circle"></i> Foco no seu sucesso</div></div>
+      <div class="float-card step-modern"><div class="step-number-circle">2</div><h3>Desenvolvimento ágil</h3><p>Desenvolvimento com design e funcionalidades ideais.</p><div class="step-check"><i class="fas fa-check-circle"></i> Cuidando de cada detalhe</div></div>
+      <div class="float-card step-modern"><div class="step-number-circle">3</div><h3>Entrega e suporte</h3><p>Ativação do site e suporte completo.</p><div class="step-check"><i class="fas fa-check-circle"></i> Pronto para impressionar</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:40px;"><h2 style="font-size:clamp(30px,6vw,44px);">O Que Está <span class="gradient-text">Incluso</span></h2><p>Desenvolvimento completo de sites profissionais</p></div>
+    <div class="float-card included-card">
+      <ul class="included-list-modern">
+        <li><i class="fas fa-check-circle"></i> Site totalmente responsivo</li><li><i class="fas fa-check-circle"></i> Design moderno e personalizado</li>
+        <li><i class="fas fa-check-circle"></i> Estrutura focada em conversão</li><li><i class="fas fa-check-circle"></i> Integração com WhatsApp</li>
+        <li><i class="fas fa-check-circle"></i> Formulário funcional</li><li><i class="fas fa-check-circle"></i> Performance otimizada</li>
+        <li><i class="fas fa-check-circle"></i> Código limpo e rápido</li><li><i class="fas fa-check-circle"></i> Publicação pronta para ir ao ar</li>
+        <li><i class="fas fa-check-circle"></i> Suporte por 30 dias</li><li><i class="fas fa-check-circle"></i> Domínio Personalizado</li>
+        <li><i class="fas fa-check-circle"></i> Logo Profissional</li>
+      </ul>
+      <div class="text-center"><a href="#orcamento" class="btn-cyber" style="display:inline-flex; width:auto; padding:14px 34px;"><i class="fas fa-code"></i> Quero Este Pacote Completo</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- VITRINE COM 6 SITES (INCLUINDO NEXORA E ASEND COM AS IMAGENS CORRETAS) -->
+<section class="section-padding">
+  <div class="container">
+    <div class="showcase-modern">
+      <div class="text-center" style="margin-bottom: 20px;">
+        <h2 style="font-size:clamp(28px,6vw,42px);"><i class="fas fa-laptop-code"></i> Modelos Conceituais</h2>
+        <p style="color:#bbbbf0;">Sites reais que entregam resultados e impressionam</p>
+      </div>
+      <div class="sites-gallery" id="sitesGallery"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-padding" id="faq">
+  <div class="container">
+    <div class="text-center" style="margin-bottom: 50px;"><h2 style="font-size:clamp(28px,6vw,44px);"><i class="fas fa-question-circle"></i> Tire suas dúvidas</h2><p>Veja como posso ajudar seu negócio</p></div>
+    <div class="faq-accordion" id="faqContainer">
+      <div class="faq-modern-item"><div class="faq-question-modern"><span>Por que um negócio precisa de um site profissional?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer-modern"><p>Ter um site profissional aumenta a credibilidade da sua marca, facilita a captação de clientes e melhora sua presença digital.</p></div></div>
+      <div class="faq-modern-item"><div class="faq-question-modern"><span>Qual a diferença entre um site institucional e uma Landing Page?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer-modern"><p>Site Institucional: Ideal para apresentar sua marca de forma completa. Landing Page: Criada com foco na conversão.</p></div></div>
+      <div class="faq-modern-item"><div class="faq-question-modern"><span>Quanto tempo leva para meu site ficar pronto?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer-modern"><p>O prazo médio de entrega varia de 5 a 10 dias úteis.</p></div></div>
+      <div class="faq-modern-item"><div class="faq-question-modern"><span>Meu site será encontrado no Google?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer-modern"><p>Sim! Todos os sites são otimizados para mecanismos de busca (SEO).</p></div></div>
+      <div class="faq-modern-item"><div class="faq-question-modern"><span>Há custos mensais após a entrega do site?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer-modern"><p>Não há mensalidades obrigatórias! O site é 100% seu.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding" id="orcamento">
+  <div class="container">
+    <div class="glass-form">
+      <h3 style="font-size:28px; margin-bottom:20px;"><i class="fas fa-file-invoice-dollar"></i> Solicite seu Orçamento</h3>
+      <div class="form-group" style="margin-bottom:24px;"><label>Seu nome</label><input type="text" id="clientName" class="input-modern" placeholder="Digite seu nome completo"></div>
+      <div class="form-group" style="margin-bottom:28px;"><label>Detalhes do projeto</label><textarea id="projectDetails" rows="4" class="input-modern" placeholder="Descreva seu projeto: tipo de site, funcionalidades, prazo..."></textarea></div>
+      <button class="btn-cyber" onclick="sendModernQuote()"><i class="fab fa-whatsapp"></i> Enviar solicitação de orçamento</button>
+      <p class="text-center mt-3" style="margin-top:20px; font-size:13px;"><i class="fas fa-shield-alt"></i> Resposta em até 24h • Orçamento sem compromisso</p>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div style="display:flex; justify-content:center; margin: 30px 0 20px;">
+    <div class="logo-circle" style="width:110px;height:110px;"><img src="https://i.postimg.cc/65LyyfGT/ampn-logo.png" alt="AmPn"></div>
+  </div>
+</div>
+
+<footer class="footer-lux">
+  <div class="container">
+    <div class="footer-contact-row">
+      <a href="https://wa.me/5547991436834" class="footer-contact-card" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp (47) 99143-6834</a>
+      <a href="mailto:contato.ampndev@gmail.com" class="footer-contact-card"><i class="fas fa-envelope"></i> contato.ampndev@gmail.com</a>
+    </div>
+    <div>© <span id="yearNow"></span> AmPn Desenvolvedor Digital • Aurélio Paulo • Todos os direitos reservados<br><small>Desenvolvimento Web • Design Cyberpunk • Performance Otimizada</small></div>
+  </div>
+</footer>
+</main>
+
+<script>
+  // Vitrine com TODOS os 6 sites e as imagens CORRETAS que você pediu
+  const portfolioSites = [
+    { name: "NOVASTRATA", url: "https://ampnaurelio.github.io/novastrata/", img: "https://i.postimg.cc/QCRzk4PS/Captura-de-tela-2026-05-13-224902.png", desc: "Site institucional com design moderno e foco em conversão." },
+    { name: "Valença e Associados", url: "https://ampnaurelio.github.io/valencaeassociados/", img: "https://i.postimg.cc/wT5Pmpgg/Captura-de-tela-2026-05-13-231716.png", desc: "Presença sólida para escritório de advocacia." },
+    { name: "Psicologia", url: "https://ampnaurelio.github.io/psicologa/", img: "https://i.postimg.cc/PrP1SS1N/Captura-de-tela-2025-12-22-214110.png", desc: "Ambiente acolhedor e funcional para profissionais de saúde." },
+    { name: "Mecânica", url: "https://ampnaurelio.github.io/mecanico/", img: "https://i.postimg.cc/4df9VPXF/Captura-de-tela-2025-12-22-214328.png", desc: "Layout robusto e direto para oficina e serviços automotivos." },
+    { name: "NEXORA", url: "https://ampnaurelio.github.io/nexora/", img: "https://i.postimg.cc/PJQC5fG4/Captura-de-tela-2026-05-20-205007.png", desc: "Inovação e tecnologia em um design futurista e impactante." },
+    { name: "ASEND", url: "https://ampnaurelio.github.io/asend/", img: "https://i.postimg.cc/4xSmdF08/Captura-de-tela-2026-05-20-205122.png", desc: "Soluções digitais de alto desempenho para negócios modernos." }
+  ];
+
+  function buildGallery() {
+    const gallery = document.getElementById("sitesGallery");
+    if (!gallery) return;
+    gallery.innerHTML = "";
+    portfolioSites.forEach(site => {
+      const card = document.createElement("div");
+      card.className = "site-card";
+      card.innerHTML = `
+        <div class="site-preview">
+          <img src="${site.img}" alt="${site.name}" loading="lazy" onerror="this.src='https://placehold.co/800x450/0A0A2A/00F3FF?text=${encodeURIComponent(site.name)}'">
+        </div>
+        <div class="site-info">
+          <h3>${site.name}</h3>
+          <p>${site.desc}</p>
+          <a href="${site.url}" target="_blank" class="btn-outline-cyber"><i class="fas fa-external-link-alt"></i> Visitar projeto</a>
+        </div>
+      `;
+      gallery.appendChild(card);
+    });
+  }
+
+  // FAQ com toggle suave e sem travamentos
+  function initFaq() {
+    const faqItems = document.querySelectorAll('.faq-modern-item');
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question-modern');
+      question.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        // Fecha os outros para manter experiência limpa (opcional)
+        faqItems.forEach(other => {
+          if (other !== item && other.classList.contains('active')) {
+            other.classList.remove('active');
+          }
+        });
+        item.classList.toggle('active');
+      });
+    });
+  }
+
+  // Orçamento
+  window.sendModernQuote = function() {
+    const name = document.getElementById("clientName")?.value.trim();
+    const details = document.getElementById("projectDetails")?.value.trim();
+    if (!name || !details) { alert("Por favor, preencha seu nome e os detalhes do projeto."); return; }
+    const msg = `📋 SOLICITAÇÃO DE ORÇAMENTO - AmPn Dev\n\n👤 Cliente: ${name}\n\n📝 Detalhes do projeto:\n${details}\n\n_Entrarei em contato em até 24h._`;
+    window.open(`https://wa.me/5547991436834?text=${encodeURIComponent(msg)}`, "_blank");
+    document.getElementById("clientName").value = "";
+    document.getElementById("projectDetails").value = "";
+  };
+
+  window.toggleChat = function() { 
+    const chat = document.getElementById("whatsappChat");
+    if(chat) chat.classList.toggle("active"); 
+  };
+  
+  window.openWhatsAppMsg = function(action) {
+    let msg = "";
+    if (action === "agendar") msg = "Olá! Gostaria de agendar o desenvolvimento do meu site.";
+    else if (action === "duvidas") msg = "Olá! Tenho algumas dúvidas sobre os serviços de desenvolvimento de sites.";
+    else msg = "Olá! Gostaria de solicitar um orçamento para desenvolvimento de site.";
+    window.open(`https://wa.me/5547991436834?text=${encodeURIComponent(msg)}`, "_blank");
+    const chat = document.getElementById("whatsappChat");
+    if(chat) chat.classList.remove("active");
+  };
+
+  document.getElementById("yearNow").innerText = new Date().getFullYear();
+
+  document.addEventListener("click", (e) => {
+    const chat = document.getElementById("whatsappChat");
+    const btn = document.querySelector(".whatsapp-button-new");
+    if (chat?.classList.contains("active") && !chat.contains(e.target) && btn && !btn.contains(e.target)) {
+      chat.classList.remove("active");
+    }
+  });
+
+  buildGallery();
+  initFaq();
+</script>
+</body>
+</html>
